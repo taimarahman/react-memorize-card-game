@@ -1,13 +1,97 @@
-import { GameHeader } from "./components/GameHeader"
+/* eslint-disable no-unused-vars */
+import { useEffect, useState } from "react";
+import { Card } from "./components/Card";
+import { GameHeader } from "./components/GameHeader";
+
+const cardValues = [
+  "🍎",
+  "🍌",
+  "🍇",
+  "🍊",
+  "🍓",
+  "🥝",
+  "🍑",
+  "🍒",
+  "🍎",
+  "🍌",
+  "🍇",
+  "🍊",
+  "🍓",
+  "🥝",
+  "🍑",
+  "🍒",
+];
 
 function App() {
+  const [cards, setCards] = useState([]);
+  const [flippedCards, setFlippedCards] = useState([]);
 
-  const cardValues = []
+  const initializeGame = () => {
+    //SHUFFLE THE CARDS
+
+    const finalCards = cardValues.map((value, index) => ({
+      id: index,
+      value,
+      isFlipped: false,
+      isMatched: false,
+    }));
+
+    console.log(finalCards);
+    setCards(finalCards);
+  };
+
+  useEffect(() => {
+    initializeGame();
+  }, []);
+
+  const handleCardClick = (card) => {
+    // Don't allow clcking is the card is already flipped, matched
+    if (card.isFlipped || card.isMatched) return;
+
+    // Update the card flip state
+    const newCards = cards.map((c) => {
+      if (c.id === card.id) {
+        return { ...c, isFlipped: true };
+      } else return c;
+    });
+
+    setCards(newCards);
+
+    const newFlippedCards = [...flippedCards, card.id];
+    setFlippedCards(newFlippedCards);
+
+    // Check for match if two cards are flipped
+    if (flippedCards.length === 1) {
+      const firstCard = cards[flippedCards[0]]; // => 1st card, 2nd card is 'card'
+
+      if (firstCard.value === card.value) {
+        alert("matched");
+      } else {
+        // flip back both if not matched
+        setTimeout(() => {
+          const flippedBackCards = newCards.map((c) => {
+            if (newFlippedCards.includes(c.id)) {
+              return { ...c, isFlipped: false };
+            } else return c;
+          });
+
+          setCards(flippedBackCards);
+          setFlippedCards([]);
+        }, 1000);
+      }
+    }
+  };
 
   return (
     <div className="app">
+      <GameHeader score={3} moves={10} />
+      <div className="cards-grid">
+        {cards.map((card) => (
+          <Card card={card} onClick={handleCardClick} />
+        ))}
+      </div>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
