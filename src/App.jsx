@@ -26,6 +26,8 @@ function App() {
   const [cards, setCards] = useState([]);
   const [flippedCards, setFlippedCards] = useState([]);
   const [matchedCards, setMatchedCards] = useState([]);
+  const [score, setScore] = useState(0);
+  const [moves, setMoves] = useState(0);
 
   const initializeGame = () => {
     //SHUFFLE THE CARDS
@@ -37,7 +39,6 @@ function App() {
       isMatched: false,
     }));
 
-    console.log(finalCards);
     setCards(finalCards);
   };
 
@@ -58,8 +59,10 @@ function App() {
 
     setCards(newCards);
 
+    // console.log(card.id, flippedCards, flippedCards.length)
     const newFlippedCards = [...flippedCards, card.id];
     setFlippedCards(newFlippedCards);
+    console.log(card.id, flippedCards, flippedCards.length, newFlippedCards)
 
     // Check for match if two cards are flipped
     if (flippedCards.length === 1) {
@@ -67,6 +70,7 @@ function App() {
 
       if (firstCard.value === card.value) {
         setTimeout(() => {
+          setScore((prev) => prev + 1);
           setMatchedCards((prev) => [...prev, firstCard.id, card.id]);
           setCards((prev) =>
             prev.map((c) => {
@@ -92,11 +96,13 @@ function App() {
         }, 1000);
       }
     }
+
+    setMoves((prev) => prev + 1);
   };
 
   return (
     <div className="app">
-      <GameHeader score={3} moves={10} />
+      <GameHeader score={score} moves={moves} onReset={initializeGame} />
       <div className="cards-grid">
         {cards.map((card) => (
           <Card card={card} onClick={handleCardClick} />
