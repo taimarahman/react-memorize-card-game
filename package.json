@@ -1,5 +1,5 @@
 {
-  "homepage": "http://taimarahman.github.io/memorize-cards",
+  "homepage": "http://taimarahman.github.io/react-memorize-card-game",
   "name": "react-memorize-card-game",
   "private": true,
   "version": "0.0.0",
@@ -10,7 +10,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d build"
+    "deploy": "gh-pages -d dist"
   },
   "dependencies": {
     "react": "^19.2.8",
